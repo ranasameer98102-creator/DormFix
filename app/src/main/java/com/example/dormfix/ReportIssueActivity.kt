@@ -47,6 +47,38 @@ class ReportIssueActivity : AppCompatActivity() {
     }
 
     private fun submit() {
-        Toast.makeText(this, "Saving comes on Day 3", Toast.LENGTH_SHORT).show()
+        val title = findViewById<EditText>(R.id.etTitle).text.toString().trim()
+        val description = findViewById<EditText>(R.id.etDescription).text.toString().trim()
+        val uri = photoUri
+        if (title.isEmpty() || description.isEmpty() || uri == null) {
+            Toast.makeText(this, R.string.fill_all, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val issue = Issue(
+            title = title,
+            description = description,
+            block = findViewById<Spinner>(R.id.spBlock).selectedItem.toString(),
+            category = findViewById<Spinner>(R.id.spCategory).selectedItem.toString()
+        )
+        val button = findViewById<Button>(R.id.btnSubmit)
+        button.isEnabled = false // stops double submission
+        Thread {
+            try {
+                val bytes = IssueRepository.compress(this, uri)
+                IssueRepository.create(issue, bytes)
+                    .addOnSuccessListener(this) {
+                        Toast.makeText(this, R.string.submitted, Toast.LENGTH_SHORT).show()
+                        finish()
+                    }
+                    .addOnFailureListener(this) { e -> fail(button, e) }
+            } catch (e: Exception) {
+                runOnUiThread { fail(button, e) }
+            }
+        }.start()
+    }
+
+    private fun fail(button: Button, e: Exception) {
+        button.isEnabled = true
+        Toast.makeText(this, getString(R.string.failed, e.message), Toast.LENGTH_LONG).show()
     }
 }
