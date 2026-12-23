@@ -1,5 +1,40 @@
 <resources>
     <string name="app_name">HostelFix</string>
-    <string name="welcome_message">Welcome to HostelFix</string>
-    <string name="login">Login</string>
+    <string name="report_issue">Report issue</string>
+    <string name="title_hint">Title</string>
+    <string name="description_hint">Description</string>
+    <string name="block_label">Hostel block</string>
+    <string name="category_label">Category</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="photo_preview">Issue photo</string>
+    <string name="submit">Submit</string>
+    <string name="fill_all">Enter title, description and photo</string>
+    <string name="submitted">Issue submitted</string>
+    <string name="failed">Failed: %1$s</string>
+    <string name="me_too">Me Too (%1$d)</string>
+    <string name="issue_info">%1$s | %2$s | %3$s</string>
+    <string name="all_blocks">All blocks</string>
+    <string name="all_categories">All categories</string>
+    <string name="all_statuses">All statuses</string>
+    <string name="newest">Newest</string>
+    <string name="most_upvoted">Most upvoted</string>
+    <string-array name="blocks">
+        <item>Block A</item>
+        <item>Block B</item>
+        <item>Block C</item>
+    </string-array>
+    <string-array name="categories">
+        <item>Electrical</item>
+        <item>Plumbing</item>
+        <item>Carpentry</item>
+        <item>Wi-Fi</item>
+        <item>Cleaning</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="statuses">
+        <item>Pending</item>
+        <item>In Progress</item>
+        <item>Resolved</item>
+    </string-array>
 </resources>
