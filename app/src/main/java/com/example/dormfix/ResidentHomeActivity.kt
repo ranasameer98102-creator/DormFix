@@ -14,6 +14,7 @@ class ResidentHomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityResidentHomeBinding.inflate(layoutInflater)
         setContentView(b.root)
+        startActivity(Intent(this, ReportIssueActivity::class.java)) // test line, remove on Day 4
 
         b.btnProfile.setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))

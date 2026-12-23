@@ -1,0 +1,46 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText android:id="@+id/etTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:autofillHints="" android:hint="@string/title_hint"
+            android:inputType="textCapSentences" android:minHeight="48dp" />
+
+        <EditText android:id="@+id/etDescription"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:autofillHints="" android:hint="@string/description_hint"
+            android:inputType="textMultiLine|textCapSentences" android:minLines="3" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/block_label" />
+
+        <Spinner android:id="@+id/spBlock" android:layout_width="match_parent"
+            android:layout_height="48dp" android:entries="@array/blocks" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/category_label" />
+
+        <Spinner android:id="@+id/spCategory" android:layout_width="match_parent"
+            android:layout_height="48dp" android:entries="@array/categories" />
+
+        <Button android:id="@+id/btnCamera" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/camera" />
+
+        <Button android:id="@+id/btnGallery" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/gallery" />
+
+        <ImageView android:id="@+id/ivPhoto" android:layout_width="match_parent"
+            android:layout_height="200dp" android:contentDescription="@string/photo_preview" />
+
+        <Button android:id="@+id/btnSubmit" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/submit" />
+    </LinearLayout>
+</ScrollView>
