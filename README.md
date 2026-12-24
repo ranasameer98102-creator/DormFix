@@ -22,5 +22,11 @@ Kotlin, XML, Firebase Authentication, Cloud Firestore
 4. Enable Email/Password sign-in, create Firestore, publish firestore.rules
 5. Sync Gradle and run.
 
-## Coming next (Week 2)
-Report issue screen, photo upload, issue feed, upvotes.
+## Week 2
+- Report an issue with a photo
+- Live feed of issues
+- Filters and sorting
+- "Me Too" upvote (one per student)
+
+![Feed screen](screenshots/feed.png)
+![Report screen](screenshots/report.png)
