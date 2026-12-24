@@ -45,4 +45,19 @@ object IssueRepository {
                 doc.set(data.copy(imageUrl = task.result.toString()))
             }
     }
+    fun meToo(issueId: String): Task<Void?> {
+        val uid = FirebaseAuth.getInstance().currentUser!!.uid
+        val db = FirebaseFirestore.getInstance()
+        val doc = issues.document(issueId)
+        return db.runTransaction<Void?> { tx ->
+            val issue = tx.get(doc).toObject(Issue::class.java)
+            if (issue != null && uid !in issue.upvotedBy) {
+                tx.update(doc, mapOf(
+                    "upvotedBy" to issue.upvotedBy + uid,
+                    "upvoteCount" to issue.upvoteCount + 1
+                ))
+            }
+            null
+        }
+    }
 }

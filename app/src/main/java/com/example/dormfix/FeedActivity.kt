@@ -47,21 +47,33 @@ class FeedActivity : AppCompatActivity() {
     private fun setupFilters() {
         fun fill(id: Int, options: List<String>) {
             val spinner = findViewById<Spinner>(id)
-            spinner.adapter = ArrayAdapter(this,
-                android.R.layout.simple_spinner_dropdown_item, options)
+            spinner.adapter = ArrayAdapter(
+                this,
+                android.R.layout.simple_spinner_dropdown_item, options
+            )
             spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, i: Long) = show()
+                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, i: Long) =
+                    show()
+
                 override fun onNothingSelected(p: AdapterView<*>?) = Unit
             }
         }
-        fill(R.id.spFilterBlock,
-            listOf(getString(R.string.all_blocks)) + resources.getStringArray(R.array.blocks))
-        fill(R.id.spFilterCategory,
-            listOf(getString(R.string.all_categories)) + resources.getStringArray(R.array.categories))
-        fill(R.id.spFilterStatus,
-            listOf(getString(R.string.all_statuses)) + resources.getStringArray(R.array.statuses))
-        fill(R.id.spSort,
-            listOf(getString(R.string.newest), getString(R.string.most_upvoted)))
+        fill(
+            R.id.spFilterBlock,
+            listOf(getString(R.string.all_blocks)) + resources.getStringArray(R.array.blocks)
+        )
+        fill(
+            R.id.spFilterCategory,
+            listOf(getString(R.string.all_categories)) + resources.getStringArray(R.array.categories)
+        )
+        fill(
+            R.id.spFilterStatus,
+            listOf(getString(R.string.all_statuses)) + resources.getStringArray(R.array.statuses)
+        )
+        fill(
+            R.id.spSort,
+            listOf(getString(R.string.newest), getString(R.string.most_upvoted))
+        )
     }
 
     private fun show() {
@@ -82,6 +94,8 @@ class FeedActivity : AppCompatActivity() {
     }
 
     private fun meToo(issue: Issue) {
-        Toast.makeText(this, "Me Too comes on Day 6", Toast.LENGTH_SHORT).show()
+        IssueRepository.meToo(issue.id).addOnFailureListener(this) { e ->
+            Toast.makeText(this, getString(R.string.failed, e.message), Toast.LENGTH_LONG).show()
+        }
     }
 }
