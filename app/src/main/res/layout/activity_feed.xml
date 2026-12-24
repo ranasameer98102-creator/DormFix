@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <Button android:id="@+id/btnReport" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/report_issue" />
+
+    <Spinner android:id="@+id/spFilterBlock" android:layout_width="match_parent"
+        android:layout_height="48dp" />
+    <Spinner android:id="@+id/spFilterCategory" android:layout_width="match_parent"
+        android:layout_height="48dp" />
+    <Spinner android:id="@+id/spFilterStatus" android:layout_width="match_parent"
+        android:layout_height="48dp" />
+    <Spinner android:id="@+id/spSort" android:layout_width="match_parent"
+        android:layout_height="48dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvIssues"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</LinearLayout>
